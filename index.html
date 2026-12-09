@@ -13,6 +13,34 @@
   <div id="root"></div>
   <script type="text/babel">
     const { useState } = React;
+    const releaseRepo = 'https://github.com/abrarfaiyaz/arteryx-releases';
+    const cliVersion = '1.6';
+    const releasePage = `${releaseRepo}/releases/tag/v${cliVersion}`;
+    const cliAsset = filename => `${releaseRepo}/releases/download/v${cliVersion}/${filename}`;
+    const cliPlatforms = [
+      { name: 'Linux x86_64', requirement: 'glibc 2.17 or later', suffix: 'linux-x86_64' },
+      { name: 'macOS Apple Silicon', requirement: 'macOS 15.0 or later', suffix: 'macos-arm64' },
+      { name: 'macOS Intel', requirement: 'macOS 15.0 or later', suffix: 'macos-x86_64' },
+    ].map(platform => ({ ...platform, archive: `arteryx-${cliVersion}-${platform.suffix}` }));
+    const inlineLink = 'text-yellow-400 underline hover:text-yellow-300';
+
+    const CliDownloads = () => (
+      <ul className="divide-y divide-gray-700 border-y border-gray-700 max-w-3xl">
+        {cliPlatforms.map(({ name, requirement, archive }) => (
+          <li key={archive} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+            <div>
+              <span className="font-semibold">{name}</span>
+              <span className="block text-sm text-gray-300">{requirement}</span>
+            </div>
+            <a href={cliAsset(`${archive}.tar.gz`)} className={inlineLink} aria-label={`Download ArteryX v${cliVersion} for ${name}`}>Download .tar.gz</a>
+          </li>
+        ))}
+      </ul>
+    );
+
+    const CodeBlock = ({ children }) => (
+      <pre className="max-w-full overflow-x-auto rounded-md bg-gray-950 p-3 text-sm text-gray-100"><code>{children}</code></pre>
+    );
 
     // Navigation Component (Enhanced Mobile Responsiveness)
     const NavBar = ({ activeTab, setActiveTab }) => {
@@ -23,7 +51,7 @@
             <h1 className="text-lg sm:text-2xl font-bold text-yellow-400">ArteryX</h1>
           </div>
           <div className="flex flex-wrap justify-center sm:justify-end space-x-1 sm:space-x-4">
-            {['Home', 'About', 'Tutorial', 'Downloads'].map(tab => (
+            {['Home', 'About', 'CLI Guide', 'Tutorial', 'Downloads'].map(tab => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -40,10 +68,21 @@
     // Home Tab Component (Enhanced Mobile Responsiveness)
     // FIX: Added { setActiveTab } as a prop so the button works
     const Home = ({ setActiveTab }) => (
-      <div className="relative text-white p-4 sm:p-10 min-h-screen bg-gray-900 flex flex-col items-center justify-center">
+      <div className="relative text-white p-4 sm:p-10 bg-gray-900 flex flex-col items-center justify-center">
         <div className="text-center z-10">
-          <h2 className="text-2xl sm:text-5xl font-bold mb-4 sm:mb-6 text-yellow-400">Welcome to ArteryX v1.4</h2>
-          <p className="text-sm sm:text-xl mb-4 sm:mb-8 text-gray-300">Advanced & Practical Artery Feature Extraction Toolbox for MR Angiograms</p>
+          <h2 className="text-2xl sm:text-5xl font-bold mb-4 sm:mb-6 text-yellow-400">ArteryX v{cliVersion}</h2>
+          <p className="text-sm sm:text-xl mb-4 sm:mb-8 text-gray-300">Command-line artery feature extraction for Linux and macOS</p>
+          <p className="max-w-2xl mx-auto text-sm sm:text-base mb-4 text-gray-300">
+            Process MRA scans or existing vessel masks, label artery graphs in the browser, and export artery features. Run a single acquisition or use a TSV manifest to prepare and export features in batches.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            <button onClick={() => setActiveTab('Downloads')} className="bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-semibold px-4 py-2 rounded-md">
+              Download v{cliVersion}
+            </button>
+            <button onClick={() => setActiveTab('CLI Guide')} className="border border-gray-500 hover:bg-gray-800 font-semibold px-4 py-2 rounded-md">
+              Command-Line Guide
+            </button>
+          </div>
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8">
             <img 
               src="assets/imgs/splash.png" 
@@ -61,10 +100,9 @@
               </ul>
             </div>
           </div>
-          <button onClick={() => setActiveTab('Downloads')} 
-            className="bg-red-500 hover:bg-red-600 text-white font-semibold py-1 px-3 sm:py-2 sm:px-6 rounded-lg transition duration-300 mt-4 sm:mt-8">
-            Get Started
-          </button>
+          <p className="mt-6 text-sm text-gray-300">
+            Prefer the MATLAB app? <button onClick={() => setActiveTab('Tutorial')} className={inlineLink}>Open the v1.4 MATLAB tutorial</button>.
+          </p>
         </div>
       </div>
     );
@@ -78,7 +116,7 @@
           With advanced algorithms and an intuitive interface, ArteryX helps researchers and medical professionals analyze vascular networks with precision.
         </p>
         <p className="text-sm sm:text-lg mb-4 sm:mb-6 text-gray-300">
-          Version 1.4 is the original publication release, with official Windows and Mac builds for artery segmentation, 3D visualization, and data export.
+          Version {cliVersion} is the command-line release for Linux and macOS. MATLAB v1.4 remains the original publication release, with official Windows and Mac builds.
         </p>
       
    
@@ -165,7 +203,7 @@
     // Tutorial Tab Component (Enhanced Mobile Responsiveness)
     const Tutorial = () => (
       <div className="bg-gray-900 text-white p-4 sm:p-10 min-h-screen">
-        <h2 className="text-2xl sm:text-4xl font-bold mb-4 sm:mb-6 text-yellow-400">Tutorial for ArteryX v1.4</h2>
+        <h2 className="text-2xl sm:text-4xl font-bold mb-4 sm:mb-6 text-yellow-400">MATLAB Tutorial for ArteryX v1.4</h2>
         <p className="text-sm sm:text-lg mb-3 sm:mb-4 text-gray-300">
           ArteryX v1.4 is the official original publication version for Windows and Mac. The workflow is the same across platforms after installation: prepare BIDS-formatted NIfTI data, launch ArteryX, inspect segmentation, landmark the arterial graph, and export artery-level features.
         </p>
@@ -189,7 +227,7 @@
             <div className="bg-gray-800 border border-gray-700 rounded-lg p-4">
               <h4 className="text-sm sm:text-lg font-semibold text-yellow-400 mb-2">Mac Intel and Apple Silicon</h4>
               <p className="text-xs sm:text-base text-gray-300 mb-3">
-                Download the official v1.4 Mac package Apple Silicon. General FSL installation on macOS provides BET2, so no separate BET2 compilation is needed.
+                Download the official v1.4 Mac package for Intel or Apple Silicon. General FSL installation on macOS provides BET2, so no separate BET2 compilation is needed.
               </p>
               <a href="https://rochester.box.com/v/arteryx-macos" target="_blank" rel="noopener noreferrer" className="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-2 px-3 rounded-lg transition duration-300 inline-block text-xs sm:text-sm">
                 Download Mac v1.4
@@ -270,20 +308,105 @@
       </div>
     );
 
+    const CliGuide = () => (
+      <main className="bg-gray-900 text-white p-4 sm:p-10 min-h-screen">
+        <div className="max-w-3xl mx-auto space-y-8">
+          <header>
+            <p className="text-sm font-semibold text-gray-300 mb-2">ArteryX v{cliVersion}</p>
+            <h2 className="text-2xl sm:text-4xl font-bold text-yellow-400 mb-3">Command-Line Guide</h2>
+            <p className="text-gray-300">Install the CLI, process the included TB001 scan, or measure vessel diameters from a binary mask.</p>
+          </header>
+
+          <section className="space-y-3">
+            <h3 className="text-xl font-semibold text-red-400">1. Install and Start</h3>
+            <CliDownloads />
+            <p>Download <a className={inlineLink} href={cliAsset('SHA256SUMS')}>SHA256SUMS</a> to the same folder as your archive. In Terminal, verify the archive using the command for your platform. Continue only if your archive is listed as <code>OK</code>.</p>
+            <dl className="space-y-3">
+              <div>
+                <dt className="font-semibold mb-1">macOS</dt>
+                <dd><CodeBlock>shasum -a 256 -c --ignore-missing SHA256SUMS</CodeBlock></dd>
+              </div>
+              <div>
+                <dt className="font-semibold mb-1">Linux x86_64</dt>
+                <dd><CodeBlock>{`grep -F '  ${cliPlatforms[0].archive}.tar.gz' SHA256SUMS | sha256sum -c -`}</CodeBlock></dd>
+              </div>
+            </dl>
+            <p>In the commands below, replace <code>ARCHIVE_NAME</code> with the downloaded filename without <code>.tar.gz</code>. Keep the extracted <code>bin/</code> and <code>lib/</code> directories together.</p>
+            <CodeBlock>{'tar -xzf ARCHIVE_NAME.tar.gz\ncd ARCHIVE_NAME\n./bin/arteryx --version\n./bin/arteryx'}</CodeBlock>
+            <p>At the ArteryX prompt, enter <code>help</code> for commands, <code>status</code> for session details, or <code>exit</code> to return to your system shell. Interactive viewers require a graphical desktop, a browser, and working OpenGL drivers.</p>
+          </section>
+
+          <section className="space-y-3">
+            <h3 className="text-xl font-semibold text-red-400">2. Process the Included TB001 Scan</h3>
+            <p>Install <a className={inlineLink} href="https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html">FSL</a> for BET2. From the extracted package folder, point <code>FSLDIR</code> to your FSL directory containing <code>bin/bet2</code>, then start ArteryX from your system shell:</p>
+            <CodeBlock>{'export FSLDIR="/path/to/fsl"\n./bin/arteryx'}</CodeBlock>
+            <p>At the ArteryX prompt, run the included script:</p>
+            <CodeBlock>run examples/full_TB001_bsl.arteryx</CodeBlock>
+            <figure className="space-y-2">
+              <a href="arteryx-cli-v1.6.png" className="block">
+                <img
+                  src="arteryx-cli-v1.6.png"
+                  alt="ArteryX v1.6 terminal showing available commands and BET2 and HMRF-EM output for the TB001 example."
+                  width="1992"
+                  height="1612"
+                  loading="lazy"
+                  className="h-auto w-full rounded-md border border-gray-700"
+                />
+              </a>
+              <figcaption className="text-sm text-gray-300">
+                ArteryX v1.6 running the included TB001 example on macOS. Select the screenshot to view it at full size.
+              </figcaption>
+            </figure>
+            <ol className="list-decimal pl-6 space-y-2">
+              <li>The script runs brain extraction, vessel segmentation, diameter measurement, centerline extraction, and graph construction.</li>
+              <li>In the browser editor, choose <strong>Node</strong>, select a node, assign an anatomical landmark, and click <strong>Set Label</strong>. Feature extraction needs at least one <code>A1-A2_L</code> or <code>A1-A2_R</code> landmark. Use <strong>Edge</strong> to exclude an unwanted connection.</li>
+              <li>Click <strong>Apply to Session</strong>, inspect the traces in the 3D viewer, and close the viewer to return to the shell.</li>
+            </ol>
+            <p>Find <code>TB001_bsl_ArteryX.csv</code>, the graph and guide mesh, applied labels, and vessel segmentation in <code>output/TB001/bsl/</code>.</p>
+          </section>
+
+          <section className="space-y-3">
+            <h3 className="text-xl font-semibold text-red-400">3. Measure an Existing Vessel Mask</h3>
+            <p>Start a fresh ArteryX session or run <code>clear</code>, then load a 3D binary NIfTI mask with values of 0 and 1:</p>
+            <CodeBlock>{'set subject MASK01\nload binary_image "/path/to/vessels.nii.gz"\ndiameter\nview overlay\nsave diameter "diameter.txt"'}</CodeBlock>
+            <p>If the header lacks usable spacing units, set the actual voxel spacing in millimeters with <code>set res</code> before running <code>diameter</code>. Close the viewer before saving. The export includes a JSON sidecar with grid and unit information.</p>
+          </section>
+
+          <section className="space-y-3">
+            <h3 className="text-xl font-semibold text-red-400">Batch Processing and Reference</h3>
+            <p>Copy <code>examples/subjects.tsv</code> for your acquisitions. Set your BET2, segmentation, and ROI options before running <code>batch prepare examples/subjects.tsv</code>. Review and apply each subject's labels with <code>prepare</code> and <code>label graph</code>, then run <code>batch features examples/subjects.tsv</code> with the same manifest. Each batch writes a summary and per-case logs.</p>
+            <p>Open <code>USER_GUIDE.html</code> in the extracted package for the full command reference, screenshots, manifest columns, resume instructions, and troubleshooting. See the <a className={inlineLink} href={releaseRepo + '#readme'}>release README</a> for installation details and <a className={inlineLink} href={releaseRepo + '/releases'}>GitHub Releases</a> for future CLI versions.</p>
+            <p className="text-sm text-gray-300">The included TB001 scan is from the <a className={inlineLink} href="https://doi.org/10.5281/zenodo.16623496">TopBrain Challenge data release</a>. See <code>examples/TOPBRAIN_DATA.md</code> for use and attribution terms.</p>
+          </section>
+        </div>
+      </main>
+    );
+
     // Downloads Tab Component
-    const Downloads = () => (
+    const Downloads = ({ setActiveTab }) => (
       <div className="bg-gray-900 text-white p-4 sm:p-10 min-h-screen">
         <h2 className="text-2xl sm:text-4xl font-bold mb-4 sm:mb-6 text-yellow-400">Downloads for ArteryX</h2>
         <p className="text-sm sm:text-lg mb-6 sm:mb-8 text-gray-300">
-          Download ArteryX for your operating system below. The package includes the software and user manual (readme.txt). Sample BIDS datasets can be downloaded from shared example BIDS formatted <a href="https://rochester.box.com/s/qd274o93qupmi7dadnyby0v9yof16cp7" className="text-yellow-400 hover:underline">TopBrain Dataset</a> to get you started.
+          Choose the latest command-line release or the original MATLAB publication release. Sample BIDS data is available from the <a href="https://rochester.box.com/s/qd274o93qupmi7dadnyby0v9yof16cp7" className="text-yellow-400 hover:underline">TopBrain Dataset</a> to get you started.
         </p>
 
-        {/* HIGHLIGHTED VERSION: v1.4 Official Publication Release */}
-        <div className="mb-8 p-5 sm:p-6 bg-gray-800 border-2 border-yellow-400 rounded-lg shadow-lg relative overflow-hidden">
-          <div className="absolute top-0 right-0 bg-yellow-400 text-gray-900 text-xs sm:text-sm font-bold px-3 py-1 rounded-bl-lg uppercase tracking-wider">
-            Official Publication Version
+        <section className="mb-8 space-y-3 border-b border-gray-700 pb-6">
+          <p className="text-sm font-semibold text-yellow-400">Latest Command-Line Release</p>
+          <h3 className="text-xl sm:text-2xl font-bold">ArteryX v{cliVersion} CLI</h3>
+          <p className="text-gray-300">The platform archives include runtime libraries and the full user guide. No Windows CLI build is listed for v{cliVersion}; use MATLAB v1.4 on Windows.</p>
+          <CliDownloads />
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <button onClick={() => setActiveTab('CLI Guide')} className={inlineLink}>Command-Line Guide</button>
+            <a href={cliAsset('SHA256SUMS')} className={inlineLink}>SHA256 checksums</a>
+            <a href={releasePage} className={inlineLink}>v{cliVersion} release notes</a>
+            <a href={releaseRepo + '/releases'} className={inlineLink}>All CLI releases on GitHub</a>
           </div>
-          <h3 className="text-lg sm:text-2xl font-bold text-white mb-2 mt-4 sm:mt-0">ArteryX v1.4</h3>
+        </section>
+
+        {/* MATLAB v1.4 publication release */}
+        <div className="mb-8 p-5 sm:p-6 bg-gray-800 border-2 border-yellow-400 rounded-lg shadow-lg">
+          <p className="text-sm font-semibold text-yellow-400 mb-2">Original Publication Version</p>
+          <h3 className="text-lg sm:text-2xl font-bold text-white mb-2">ArteryX v1.4 MATLAB</h3>
           <p className="text-sm sm:text-base text-gray-300 mb-3">
             This is the official original publication release for Windows and Mac. The Mac package supports both Intel and Apple Silicon systems.
           </p>
@@ -357,7 +480,7 @@
           </pre>
         </div>
         <p className="text-sm sm:text-lg mt-4 sm:mt-6 text-gray-300">
-          Need help with installation? Check the Tutorial tab or email at faiyaz_abrar@icloud.com
+          Need help with installation? Check the CLI Guide or MATLAB tutorial, or email faiyaz_abrar@icloud.com
         </p>
       </div>
     );
@@ -372,8 +495,9 @@
           {/* FIX: Passed setActiveTab to Home component */}
           {activeTab === 'Home' && <Home setActiveTab={setActiveTab} />}
           {activeTab === 'About' && <About />}
+          {activeTab === 'CLI Guide' && <CliGuide />}
           {activeTab === 'Tutorial' && <Tutorial />}
-          {activeTab === 'Downloads' && <Downloads />}
+          {activeTab === 'Downloads' && <Downloads setActiveTab={setActiveTab} />}
         </div>
       );
     };
