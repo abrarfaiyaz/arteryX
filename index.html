@@ -361,23 +361,23 @@
             <dl className="space-y-3">
               <div>
                 <dt className="font-semibold mb-1">macOS</dt>
-                <dd><CodeBlock>shasum -a 256 -c --ignore-missing SHA256SUMS</CodeBlock></dd>
+                <dd><CodeBlock copyLabel="Copy macOS checksum command">shasum -a 256 -c --ignore-missing SHA256SUMS</CodeBlock></dd>
               </div>
               <div>
                 <dt className="font-semibold mb-1">Linux x86_64</dt>
-                <dd><CodeBlock>{`grep -F '  ${cliPlatforms[0].archive}.tar.gz' SHA256SUMS | sha256sum -c -`}</CodeBlock></dd>
+                <dd><CodeBlock copyLabel="Copy Linux checksum command">{`grep -F '  ${cliPlatforms[0].archive}.tar.gz' SHA256SUMS | sha256sum -c -`}</CodeBlock></dd>
               </div>
             </dl>
             <p>In the commands below, replace <code>ARCHIVE_NAME</code> with the downloaded filename without <code>.tar.gz</code>. Keep the extracted <code>bin/</code> and <code>lib/</code> directories together.</p>
             <p>If macOS blocks the executable or a bundled library, see <a className={inlineLink} href="USER_GUIDE.html#macos-quarantine">macOS quarantine troubleshooting</a>.</p>
-            <CodeBlock>{'tar -xzf ARCHIVE_NAME.tar.gz\ncd ARCHIVE_NAME\n./bin/arteryx --version\n./bin/arteryx'}</CodeBlock>
+            <CodeBlock copyLabel="Copy extraction and startup commands">{'tar -xzf ARCHIVE_NAME.tar.gz\ncd ARCHIVE_NAME\n./bin/arteryx --version\n./bin/arteryx'}</CodeBlock>
             <p>At the ArteryX prompt, enter <code>help</code> for commands, <code>status</code> for session details, or <code>exit</code> to return to your system shell. Interactive viewers require a graphical desktop, a browser, and working OpenGL drivers.</p>
           </section>
 
           <section className="space-y-3">
             <h3 className="text-xl font-semibold text-red-400">2. Process the Included TB001 Scan</h3>
             <p>Install <a className={inlineLink} href="https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html">FSL</a> for BET2. From the extracted package folder, point <code>FSLDIR</code> to your FSL directory containing <code>bin/bet2</code>, then start ArteryX from your system shell:</p>
-            <CodeBlock>{'export FSLDIR="/path/to/fsl"\n./bin/arteryx'}</CodeBlock>
+            <CodeBlock copyLabel="Copy FSL setup and startup commands">{'export FSLDIR="/path/to/fsl"\n./bin/arteryx'}</CodeBlock>
             <p>At the ArteryX prompt, run the included script:</p>
             <CodeBlock copyLabel="Copy TB001 command">run examples/full_TB001_bsl.arteryx</CodeBlock>
             <figure className="space-y-2">
@@ -410,7 +410,7 @@
           <section className="space-y-3">
             <h3 className="text-xl font-semibold text-red-400">3. Measure an Existing Vessel Mask</h3>
             <p>Start a fresh ArteryX session or run <code>clear</code>, then load a 3D binary NIfTI mask with values of 0 and 1:</p>
-            <CodeBlock>{'set subject MASK01\nload binary_image "/path/to/vessels.nii.gz"\ndiameter\nview overlay\nsave diameter "diameter.txt"'}</CodeBlock>
+            <CodeBlock copyLabel="Copy vessel-mask measurement commands">{'set subject MASK01\nload binary_image "/path/to/vessels.nii.gz"\ndiameter\nview overlay\nsave diameter "diameter.txt"'}</CodeBlock>
             <p>If the header lacks usable spacing units, set the actual voxel spacing in millimeters with <code>set res</code> before running <code>diameter</code>. Close the viewer before saving. The export includes a JSON sidecar with grid and unit information.</p>
           </section>
 

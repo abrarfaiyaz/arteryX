@@ -121,16 +121,16 @@
   <p>Choose the <code>macos-arm64</code> archive for Apple Silicon or <code>macos-x86_64</code> for Intel. Both packages include VTK and JSONCPP in <code>lib/</code>. Keep that folder beside <code>bin/</code> and consult <code>BUILD_INFO.txt</code> for the minimum macOS version.</p>
   <h4 id="macos-quarantine">If macOS blocks ArteryX</h4>
   <p>If macOS reports <strong>Not Opened</strong> for ArteryX or a bundled library, click <strong>Done</strong>. Before clearing quarantine, save the official <a href="https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS">SHA256SUMS</a> file alongside the archive and verify the download from that folder:</p>
-  <pre><code>shasum -a 256 -c --ignore-missing SHA256SUMS</code></pre>
+  <pre data-copy-label="Copy macOS checksum command"><code>shasum -a 256 -c --ignore-missing SHA256SUMS</code></pre>
   <p>Continue only if your archive is listed as <code>OK</code>. If you moved a blocked file to the Trash, re-extract the verified archive. From the extracted ArteryX folder, run:</p>
-  <pre><code>xattr -dr com.apple.quarantine ./bin ./lib
+  <pre data-copy-label="Copy macOS quarantine and version commands"><code>xattr -dr com.apple.quarantine ./bin ./lib
 ./bin/arteryx --version</code></pre>
   <p>This clears quarantine only from this copy's executable and bundled libraries. Gatekeeper stays enabled system-wide.</p>
   <h3>Linux x86_64</h3>
   <p>The release archive bundles VTK, JSONCPP, and the compiler runtime. Keep <code>lib/</code> beside <code>bin/</code>. The command-line build targets glibc 2.17 or newer. The interactive viewers also need a desktop, a browser, and working OpenGL graphics.</p>
   <h3>Start the shell</h3>
   <p>Open Terminal in the extracted package folder. ArteryX runs as a native binary without a MATLAB installation.</p>
-  <pre><code>./bin/arteryx --version
+  <pre data-copy-label="Copy ArteryX startup commands"><code>./bin/arteryx --version
 ./bin/arteryx</code></pre>
   <p>At the <code>arteryX~</code> prompt, type <code>help</code> for commands and <code>status</code> for the current subject, files, and results. Use the up and down arrows to recall up to 50 commands from the current shell session. Put double quotes around paths with spaces.</p>
   <div class="note">
@@ -145,16 +145,10 @@
   <h2>Run the TB001 example</h2>
   <p>The package supplies the original MRA for <code>TB001</code>, session <code>bsl</code>. A fresh run needs <a href="https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html">a separate FSL installation</a> for BET2. Set <code>FSLDIR</code> to the directory that contains <code>bin/bet2</code>. If your terminal already sets it, launch ArteryX directly.</p>
   <p>The MRA comes from the <a href="https://doi.org/10.5281/zenodo.16623496">TopBrain Challenge Data Release</a>. The dataset permits non-commercial use with attribution. Commercial use requires permission from the data owner.</p>
-  <pre><code>export FSLDIR="/path/to/fsl"
+  <pre data-copy-label="Copy FSL setup and startup commands"><code>export FSLDIR="/path/to/fsl"
 ./bin/arteryx</code></pre>
   <p>At the ArteryX prompt, run the full TB001 script bundled in the release archive.</p>
-  <div class="copy-command">
-    <pre><code>run examples/full_TB001_bsl.arteryx</code></pre>
-    <button type="button" class="copy-command__button" data-copy-command aria-label="Copy TB001 command" title="Copy TB001 command">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-    </button>
-    <span class="copy-command__status" role="status"></span>
-  </div>
+  <pre data-copy-label="Copy TB001 command"><code>run examples/full_TB001_bsl.arteryx</code></pre>
   <p>The TB001 script uses a BET2 fractional intensity threshold of <code>0.02</code> and a vertical gradient of <code>0</code>.</p>
   <ol class="stage-list" aria-label="Stages in the example">
     <li>BET2 brain extraction</li>
@@ -177,13 +171,7 @@
   <p>To keep a second copy in the dataset, change the example’s <code>set save_to_bids false</code> to <code>set save_to_bids true</code>. ArteryX also writes saved subject outputs to <code>examples/NIFTIBIDS/sub-TB001/ses-bsl/arteryx/</code>. The original files in <code>bpm/</code> stay in place, and resume still uses the checkpoint and input paths in the original output directory.</p>
   <h3>Start from scratch</h3>
   <p>Rerun the script without <code>-f</code> to restore matching preparation and open the most recent saved labels or draft. To rebuild preparation and start labeling fresh, run this at the ArteryX prompt:</p>
-  <div class="copy-command">
-    <pre><code>run -f examples/full_TB001_bsl.arteryx</code></pre>
-    <button type="button" class="copy-command__button" data-copy-command aria-label="Copy TB001 force-rerun command" title="Copy TB001 force-rerun command">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-    </button>
-    <span class="copy-command__status" role="status"></span>
-  </div>
+  <pre data-copy-label="Copy TB001 force-rerun command"><code>run -f examples/full_TB001_bsl.arteryx</code></pre>
   <p>Previous workflow labels and the default feature CSV are archived.</p>
   <p>After restoring a checkpoint, use <code>diameter</code> again if you need the full diameter, distance, and skeleton volumes.</p>
 </section>
@@ -195,7 +183,7 @@
   <pre><code>subject&#9;session&#9;NIFTIBIDS&#9;output_dir
 TB001&#9;bsl&#9;NIFTIBIDS&#9;../output/TB001/bsl</code></pre>
   <p>Set the processing options before preparing the batch. Set <code>FSLDIR</code> in your terminal or in the ArteryX shell if any case needs BET2 and FSL is not already configured. This example uses the same settings as the full TB001 script.</p>
-  <pre><code>set bet2 0.02 0
+  <pre data-copy-label="Copy batch preparation commands"><code>set bet2 0.02 0
 set hmrf 2 1 1 3 10
 set roi_num 4
 set output_dir "output/batch-logs"
@@ -204,7 +192,7 @@ batch prepare examples/subjects.tsv</code></pre>
   <p>Preparation saves a checkpoint and graph guide for each case. Rerunning the batch restores matching checkpoints. Cases without a vessel mask use HMRF-EM, with BET2 when brain extraction is needed.</p>
   <h3>2. Review and apply each case’s labels</h3>
   <p>Use the same settings and output folder as batch preparation. These paths are relative to the shell’s working directory.</p>
-  <pre><code>set subject TB001
+  <pre data-copy-label="Copy batch labeling commands"><code>set subject TB001
 set session bsl
 set NIFTIBIDS "examples/NIFTIBIDS"
 set output_dir "output/TB001/bsl"
@@ -212,7 +200,7 @@ prepare
 label graph</code></pre>
   <p>Apply labels with at least one <code>A1-A2_L</code> or <code>A1-A2_R</code> landmark. Choose <strong>Save Draft</strong> before canceling to resume incomplete edits later. The batch feature stage skips cases that have no applied labels for the current graph or have a newer draft.</p>
   <h3>3. Export features and review the logs</h3>
-  <pre><code>set output_dir "output/batch-logs"
+  <pre data-copy-label="Copy batch feature export commands"><code>set output_dir "output/batch-logs"
 batch features examples/subjects.tsv</code></pre>
   <p>Each feature CSV goes in its acquisition’s output folder. Each batch prints the path to its own log directory, with a <code>results.jsonl</code> summary and one <code>case-&lt;line&gt;.log</code> per manifest row. Open the case log for the error or skip reason. Other cases continue processing. Apply labels to cases marked <em>needs labeling</em>, correct inputs for cases marked <em>failed</em>, and rerun the appropriate stage.</p>
 </section>
@@ -236,7 +224,7 @@ batch features examples/subjects.tsv</code></pre>
       <tr><th scope="row">BET brain image and brain mask</th><td>Optional pair. HMRF-EM can use a supplied pair or generate it from the original MRA with FSL. The brain mask and vessel mask serve different purposes.</td></tr>
     </tbody>
   </table></div>
-  <pre><code>set subject TB001
+  <pre data-copy-label="Copy subject setup commands"><code>set subject TB001
 set session bsl
 set NIFTIBIDS "/path/to/dataset"
 set output_dir "output/TB001/bsl"
@@ -244,7 +232,7 @@ set FSLDIR "/path/to/fsl"</code></pre>
   <p>Inputs must agree on the spatial grid where they are used together. Dataset mode needs known voxel-spacing units. ArteryX converts spatial units of m, mm, or µm to mm.</p>
   <h3>Manual binary mask</h3>
   <p>For diameter analysis without an MRA, begin in a fresh session or use <code>clear</code>. Leave <code>NIFTIBIDS</code> unset. Supply a single-file NIfTI-1 or NIfTI-2 mask (<code>.nii</code> or <code>.nii.gz</code>) or a text file. Values must be 0 or 1 after any NIfTI scaling. A text mask starts with <code>nx ny nz</code> followed by the voxel values, with x varying fastest. Supply voxel spacing in mm for a text mask or a NIfTI with unknown spacing units.</p>
-  <pre><code>clear
+  <pre data-copy-label="Copy manual mask commands"><code>clear
 set subject TEST
 load binary_image "/path/to/mask.txt"
 set res 0.5 0.5 1.0
@@ -264,13 +252,13 @@ save diameter "diameter.txt"</code></pre>
   <h3>BET2 and repeat runs</h3>
   <p>For HMRF-EM, ArteryX uses the brain image and mask to prepare the intensity volume. It checks for a complete pair alongside the MRA, then for matching generated files in the output directory. When no usable pair is available, it runs BET2. ArteryX checks for an executable at <code>&lt;FSLDIR&gt;/bin/bet2</code>. A value set in ArteryX takes precedence over the environment.</p>
   <p>Generated BET files are stored together under <code>output_dir/preprocessing/</code>. Keep this directory for reuse across runs. The original MRA path, size, modification time, and BET2 settings must match the saved record. Files from older builds without that record are generated again once.</p>
-  <pre><code>set bet2 0.02 0
+  <pre data-copy-label="Copy BET2 settings example"><code>set bet2 0.02 0
 # Request a fresh extraction with these settings:
 # set bet2 0.02 0 --force</code></pre>
   <p>The two values are the fractional intensity threshold <code>-f</code> (0 to 1) and vertical gradient <code>-g</code> (−1 to 1). ArteryX uses <code>-m</code> to generate the mask. See the <a href="https://fsl.fmrib.ox.ac.uk/fsl/docs/structural/bet.html">FSL BET guide</a> for parameter details.</p>
   <h3>HMRF-EM and diameter</h3>
   <p><code>set hmrf default</code> sets <code>k=2</code>, <code>g=1</code>, <code>beta=1</code>, <code>EM_iter=3</code>, and <code>MAP_iter=10</code>. Use <code>set hmrf 2 1 1 4 10</code> for four EM iterations. Without a setting, <code>diameter</code> uses three iterations for its fallback and explicit <code>process</code> uses four. The <code>process</code> command stops after HMRF preparation and vessel segmentation.</p>
-  <pre><code>set hmrf default
+  <pre data-copy-label="Copy segmentation and graph commands"><code>set hmrf default
 diameter
 save hmrf "vessel_mask.nii.gz"
 centerlines
@@ -284,7 +272,7 @@ graph</code></pre>
 </section>
 <section id="label">
   <h2>Label the graph</h2>
-  <pre><code>label graph</code></pre>
+  <pre data-copy-label="Copy graph labeling command"><code>label graph</code></pre>
   <p>Run this after <code>diameter</code>, <code>centerlines</code>, and <code>graph</code> in dataset mode. ArteryX serves the bundled editor on a local loopback URL for the duration of the command. Use <code>label graph --no-browser</code> to open the printed URL yourself.</p>
   <figure class="tb001-example">
     <a href="guide-assets/tb001-labeling.png"><img src="guide-assets/tb001-labeling.png" width="1480" height="920" loading="lazy" alt="TB001 vessel graph in the browser label editor with green connections, example landmark labels, and the Apply to Session button."></a>
@@ -303,7 +291,7 @@ graph</code></pre>
     </tbody>
   </table></div>
   <p>The X and Z home views display anatomical left and right when the MRA header identifies the lateral axis and that axis is visible. Use the direction markers to assign available manual directions. <kbd>G</kbd> toggles the guide, <kbd>H</kbd> toggles labels, and <kbd>Tab</kbd> shows browser shortcuts.</p>
-  <pre><code>save labels "labels.json"
+  <pre data-copy-label="Copy label save and load commands"><code>save labels "labels.json"
 # Reopen labels for the same graph:
 load labels "labels.json"</code></pre>
   <p>Loading a label file in the browser replaces the displayed landmarks and edge exclusions with the saved ones. New exports include a graph ID so ArteryX can detect when labels belong to a different graph. For older exports without a graph ID, check that the original graph is open before loading them. Rebuilding the graph clears the in-memory labels. If you relabel or reload labels after computing features, run <code>generate_features</code> again.</p>
@@ -329,13 +317,13 @@ load labels "labels.json"</code></pre>
   </table></div>
   <p>Drag to rotate, hold <kbd>Shift</kbd> while dragging to pan, and scroll over the 3D view to zoom. Scroll over a slice pane to change its slice. The volume viewer displays voxel axes. Press <kbd>R</kbd> to reset the camera, <kbd>S</kbd> or <strong>Snapshot</strong> to save a PNG, and <kbd>Q</kbd>, <kbd>Esc</kbd>, or <strong>Close</strong> to return to the shell. The labeled-trace view also has <kbd>G</kbd> for guide visibility and <strong>Relabel</strong> to reopen the browser editor.</p>
   <p>The Snapshot button saves into <code>output_dir/snapshots/</code>. To pick a filename directly, specify it in the session command.</p>
-  <pre><code>view overlay --snapshot "overlay.png"
+  <pre data-copy-label="Copy snapshot commands"><code>view overlay --snapshot "overlay.png"
 view labeled_traces --snapshot "labeled_arteries.png"</code></pre>
 </section>
 <section id="outputs">
   <h2>Read and save outputs</h2>
   <h3>Feature CSV</h3>
-  <pre><code>generate_features
+  <pre data-copy-label="Copy feature export examples"><code>generate_features
 generate_features --output "artery_features.csv"
 generate_features "labels.json" "artery_features.csv"</code></pre>
   <p>The first two forms use the labels in the current session. The third loads a labels file for the current graph. The default filename is <code>output_dir/&lt;subject&gt;_&lt;session&gt;_ArteryX.csv</code>. ArteryX computes trace radii if needed. It requires at least one <code>A1-A2_L</code> or <code>A1-A2_R</code> landmark and skips arteries whose required landmarks are missing or duplicated.</p>
