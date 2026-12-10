@@ -117,6 +117,13 @@
   <p>Extract the package into a writable folder. Use the archive for your operating system and CPU architecture. Keep <code>bin/</code>, <code>share/</code>, and <code>examples/</code> at the top level. Open <code>BUILD_INFO.txt</code> in that folder for the build target and library versions.</p>
   <h3>macOS</h3>
   <p>Choose the <code>macos-arm64</code> archive for Apple Silicon or <code>macos-x86_64</code> for Intel. Both packages include VTK and JSONCPP in <code>lib/</code>. Keep that folder beside <code>bin/</code> and consult <code>BUILD_INFO.txt</code> for the minimum macOS version.</p>
+  <h4 id="macos-quarantine">If macOS blocks ArteryX</h4>
+  <p>If macOS reports <strong>Not Opened</strong> for ArteryX or a bundled library, click <strong>Done</strong>. Before clearing quarantine, save the official <a href="https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS">SHA256SUMS</a> file alongside the archive and verify the download from that folder:</p>
+  <pre><code>shasum -a 256 -c --ignore-missing SHA256SUMS</code></pre>
+  <p>Continue only if your archive is listed as <code>OK</code>. If you moved a blocked file to the Trash, re-extract the verified archive. From the extracted ArteryX folder, run:</p>
+  <pre><code>xattr -dr com.apple.quarantine ./bin ./lib
+./bin/arteryx --version</code></pre>
+  <p>This clears quarantine only from this copy's executable and bundled libraries. Gatekeeper stays enabled system-wide.</p>
   <h3>Linux x86_64</h3>
   <p>The release archive bundles VTK, JSONCPP, and the compiler runtime. Keep <code>lib/</code> beside <code>bin/</code>. The command-line build targets glibc 2.17 or newer. The interactive viewers also need a desktop, a browser, and working OpenGL graphics.</p>
   <h3>Start the shell</h3>

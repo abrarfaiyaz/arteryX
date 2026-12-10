@@ -357,6 +357,7 @@
               </div>
             </dl>
             <p>In the commands below, replace <code>ARCHIVE_NAME</code> with the downloaded filename without <code>.tar.gz</code>. Keep the extracted <code>bin/</code> and <code>lib/</code> directories together.</p>
+            <p>If macOS blocks the executable or a bundled library, see <a className={inlineLink} href="USER_GUIDE.html#macos-quarantine">macOS quarantine troubleshooting</a>.</p>
             <CodeBlock>{'tar -xzf ARCHIVE_NAME.tar.gz\ncd ARCHIVE_NAME\n./bin/arteryx --version\n./bin/arteryx'}</CodeBlock>
             <p>At the ArteryX prompt, enter <code>help</code> for commands, <code>status</code> for session details, or <code>exit</code> to return to your system shell. Interactive viewers require a graphical desktop, a browser, and working OpenGL drivers.</p>
           </section>
