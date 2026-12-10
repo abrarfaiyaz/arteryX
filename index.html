@@ -45,53 +45,76 @@
     // Navigation Component (Enhanced Mobile Responsiveness)
     const NavBar = ({ activeTab, setActiveTab }) => {
       return (
-        <nav className="bg-gray-800 p-3 sm:p-4 flex flex-col sm:flex-row justify-between items-center shadow-lg">
-          <div className="flex items-center mb-2 sm:mb-0">
-            <img src="assets/imgs/icon_vfinal.png" alt="ArteryX Logo" className="h-8 sm:h-12 mr-2 sm:mr-4" />
-            <h1 className="text-lg sm:text-2xl font-bold text-yellow-400">ArteryX</h1>
-          </div>
-          <div className="flex flex-wrap justify-center sm:justify-end space-x-1 sm:space-x-4">
-            {['Home', 'About', 'CLI Guide', 'Tutorial', 'Downloads'].map(tab => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`text-xs sm:text-lg ${activeTab === tab ? 'text-red-500 border-b-2 border-red-500' : 'text-gray-300'} hover:text-red-400 transition duration-300 px-2 sm:px-2 py-1`}
-              >
-                {tab}
-              </button>
-            ))}
+        <nav aria-label="Main navigation" className="border-b border-neutral-800 bg-neutral-950 px-4 sm:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 pt-3 sm:flex-row sm:gap-6 sm:pt-0">
+            <button type="button" onClick={() => setActiveTab('Home')} className="flex min-h-11 items-center gap-2 font-bold text-white">
+              <img src="assets/imgs/icon_vfinal.png" alt="" className="h-8 w-8 object-contain" />
+              ArteryX
+            </button>
+            <div className="flex flex-wrap justify-center gap-x-1 sm:gap-x-4">
+              {['Home', 'About', 'CLI Guide', 'MATLAB GUI Tutorial', 'Downloads'].map(tab => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  aria-current={activeTab === tab ? 'page' : undefined}
+                  className={`min-h-11 border-b-2 px-1.5 text-xs font-medium transition-colors hover:text-white sm:min-h-16 sm:px-2 sm:text-sm ${activeTab === tab ? 'border-yellow-400 text-yellow-400' : 'border-transparent text-neutral-300'}`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
           </div>
         </nav>
       );
     };
 
-    // Home Tab Component (Enhanced Mobile Responsiveness)
-    // FIX: Added { setActiveTab } as a prop so the button works
     const Home = ({ setActiveTab }) => (
-      <div className="relative text-white p-4 sm:p-10 bg-gray-900 flex flex-col items-center justify-center">
-        <div className="text-center z-10">
-          <h2 className="text-2xl sm:text-5xl font-bold mb-4 sm:mb-6 text-yellow-400">ArteryX v{cliVersion}</h2>
-          <p className="text-sm sm:text-xl mb-4 sm:mb-8 text-gray-300">Command-line artery feature extraction for Linux and macOS</p>
-          <p className="max-w-2xl mx-auto text-sm sm:text-base mb-4 text-gray-300">
-            Process MRA scans or existing vessel masks, label artery graphs in the browser, and export artery features. Run a single acquisition or use a TSV manifest to prepare and export features in batches.
+      <main className="min-h-screen bg-neutral-950 text-white">
+        <section className="border-b border-neutral-800 bg-neutral-900 px-5 py-8 text-center sm:px-8 sm:py-12">
+          <h1 className="flex flex-wrap items-center justify-center gap-2.5 text-4xl font-bold leading-none sm:gap-4 sm:text-6xl">
+            <span className="sr-only">ArteryX</span>
+            <span aria-hidden="true" className="inline-flex items-baseline gap-0.5 text-white">
+              Artery
+              <svg viewBox="0 0 48 48" focusable="false" className="h-[0.85em] w-[0.85em] shrink-0 translate-y-[0.08em]">
+                <defs>
+                  <linearGradient id="vessel-x-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#ff5a58" />
+                    <stop offset="42%" stopColor="#d72f3f" />
+                    <stop offset="100%" stopColor="#901928" />
+                  </linearGradient>
+                </defs>
+                <g fill="none" strokeLinecap="butt">
+                  <path d="M8 8 C21 17 27 31 40 40" stroke="#681421" strokeWidth="15" />
+                  <path d="M8 8 C21 17 27 31 40 40" stroke="url(#vessel-x-surface)" strokeWidth="12" />
+                  <path d="M10 5 C23 14 29 28 42 37" stroke="#ff7471" strokeWidth="2" />
+                  <path d="M40 8 C27 17 21 31 8 40" stroke="#681421" strokeWidth="15" />
+                  <path d="M40 8 C27 17 21 31 8 40" stroke="url(#vessel-x-surface)" strokeWidth="12" />
+                  <path d="M38 5 C25 14 19 28 6 37" stroke="#ff7471" strokeWidth="2" />
+                </g>
+              </svg>
+            </span>
+            <span className="rounded-md border border-yellow-400/40 bg-yellow-400/10 px-2 py-1.5 font-mono text-xs font-medium leading-none text-yellow-300 sm:text-sm">v{cliVersion}</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-base font-medium leading-snug text-neutral-100 sm:text-xl">Command-line artery feature extraction for Linux and macOS</p>
+          <p className="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-neutral-300 sm:text-base">
+            Process MRA scans and vessel masks, label artery graphs, and export features for one scan or a batch.
           </p>
-          <div className="flex flex-wrap justify-center gap-3 mb-8">
-            <button onClick={() => setActiveTab('Downloads')} className="bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-semibold px-4 py-2 rounded-md">
+          <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+            <button onClick={() => setActiveTab('Downloads')} className="min-h-11 rounded-md bg-yellow-400 px-3.5 py-2 text-sm font-semibold text-neutral-950 hover:bg-yellow-300">
               Download v{cliVersion}
             </button>
-            <button onClick={() => setActiveTab('CLI Guide')} className="border border-gray-500 hover:bg-gray-800 font-semibold px-4 py-2 rounded-md">
-              Command-Line Guide
+            <button onClick={() => setActiveTab('CLI Guide')} className="min-h-11 rounded-md border border-neutral-600 px-3.5 py-2 text-sm font-semibold hover:bg-neutral-800">
+              CLI Guide
             </button>
           </div>
-          <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8">
-            <img 
-              src="assets/imgs/splash.png" 
-              alt="ArteryX Splash" 
-              className="w-full max-w-[250px] sm:max-w-md rounded-lg shadow-md transition-transform duration-300 hover:scale-105"
-            />
-            <div className="text-left max-w-[250px] sm:max-w-md">
-              <h3 className="text-base sm:text-2xl font-semibold text-red-500 mb-2 sm:mb-4">Key Features:</h3>
-              <ul className="list-disc list-inside text-sm sm:text-lg text-gray-300 space-y-1 sm:space-y-2">
+          <p className="mt-4 text-sm text-neutral-400">
+            <button onClick={() => setActiveTab('MATLAB GUI Tutorial')} className={inlineLink}>MATLAB GUI Tutorial (v1.4)</button>
+          </p>
+        </section>
+        <section aria-labelledby="key-features" className="mx-auto grid max-w-5xl items-center gap-5 px-5 py-6 sm:grid-cols-2 sm:gap-10 sm:px-8 sm:py-9">
+            <div>
+              <h2 id="key-features" className="mb-3 text-lg font-semibold sm:text-2xl">Key features</h2>
+              <ul className="list-disc space-y-2 pl-5 text-sm text-neutral-300 marker:text-yellow-400 sm:text-base">
                 <li>Extracts Morphological, Topological and Complexity Features</li>
                 <li>6x faster processing than SOTA (iCafe).</li>
                 <li>Solves the disconnected artery issue of SOTA using vessel-fusing algorithm.</li>
@@ -99,12 +122,13 @@
                 <li>Processing Time ~ 12-15mins per subject.</li>
               </ul>
             </div>
-          </div>
-          <p className="mt-6 text-sm text-gray-300">
-            Prefer the MATLAB app? <button onClick={() => setActiveTab('Tutorial')} className={inlineLink}>Open the v1.4 MATLAB tutorial</button>.
-          </p>
-        </div>
-      </div>
+            <img
+              src="assets/imgs/splash.png"
+              alt="ArteryX software splash screen"
+              className="w-full rounded-lg"
+            />
+        </section>
+      </main>
     );
 
     // About Tab Component (Enhanced Mobile Responsiveness)
@@ -203,7 +227,7 @@
     // Tutorial Tab Component (Enhanced Mobile Responsiveness)
     const Tutorial = () => (
       <div className="bg-gray-900 text-white p-4 sm:p-10 min-h-screen">
-        <h2 className="text-2xl sm:text-4xl font-bold mb-4 sm:mb-6 text-yellow-400">MATLAB Tutorial for ArteryX v1.4</h2>
+        <h2 className="text-2xl sm:text-4xl font-bold mb-4 sm:mb-6 text-yellow-400">MATLAB GUI Tutorial for ArteryX v1.4</h2>
         <p className="text-sm sm:text-lg mb-3 sm:mb-4 text-gray-300">
           ArteryX v1.4 is the official original publication version for Windows and Mac. The workflow is the same across platforms after installation: prepare BIDS-formatted NIfTI data, launch ArteryX, inspect segmentation, landmark the arterial graph, and export artery-level features.
         </p>
@@ -313,7 +337,7 @@
         <div className="max-w-3xl mx-auto space-y-8">
           <header>
             <p className="text-sm font-semibold text-gray-300 mb-2">ArteryX v{cliVersion}</p>
-            <h2 className="text-2xl sm:text-4xl font-bold text-yellow-400 mb-3">Command-Line Guide</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold text-yellow-400 mb-3">CLI Guide</h2>
             <p className="text-gray-300">Install the CLI, process the included TB001 scan, or measure vessel diameters from a binary mask.</p>
           </header>
 
@@ -396,7 +420,7 @@
           <p className="text-gray-300">The platform archives include runtime libraries and the full user guide. No Windows CLI build is listed for v{cliVersion}; use MATLAB v1.4 on Windows.</p>
           <CliDownloads />
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <button onClick={() => setActiveTab('CLI Guide')} className={inlineLink}>Command-Line Guide</button>
+            <button onClick={() => setActiveTab('CLI Guide')} className={inlineLink}>CLI Guide</button>
             <a href={cliAsset('SHA256SUMS')} className={inlineLink}>SHA256 checksums</a>
             <a href={releasePage} className={inlineLink}>v{cliVersion} release notes</a>
             <a href={releaseRepo + '/releases'} className={inlineLink}>All CLI releases on GitHub</a>
@@ -480,7 +504,7 @@
           </pre>
         </div>
         <p className="text-sm sm:text-lg mt-4 sm:mt-6 text-gray-300">
-          Need help with installation? Check the CLI Guide or MATLAB tutorial, or email faiyaz_abrar@icloud.com
+          Need help with installation? Check the CLI Guide or MATLAB GUI Tutorial, or email faiyaz_abrar@icloud.com
         </p>
       </div>
     );
@@ -496,7 +520,7 @@
           {activeTab === 'Home' && <Home setActiveTab={setActiveTab} />}
           {activeTab === 'About' && <About />}
           {activeTab === 'CLI Guide' && <CliGuide />}
-          {activeTab === 'Tutorial' && <Tutorial />}
+          {activeTab === 'MATLAB GUI Tutorial' && <Tutorial />}
           {activeTab === 'Downloads' && <Downloads setActiveTab={setActiveTab} />}
         </div>
       );
