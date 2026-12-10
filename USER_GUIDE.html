@@ -167,7 +167,10 @@
   </ol>
   <p>Results are written to <code>output/TB001/bsl/</code>. The script includes options for setting <code>FSLDIR</code> and reloading a saved vessel segmentation. See <a href="#process">BET2 reuse and segmentation</a> before rerunning with different settings.</p>
   <p>To keep a second copy in the dataset, change the example’s <code>set save_to_bids false</code> to <code>set save_to_bids true</code>. ArteryX also writes saved subject outputs to <code>examples/NIFTIBIDS/sub-TB001/ses-bsl/arteryx/</code>. The original files in <code>bpm/</code> stay in place, and resume still uses the checkpoint and input paths in the original output directory.</p>
-  <p>Rerun the script to restore matching preparation and open the most recent saved labels or draft. Use <code>run -f examples/full_TB001_bsl.arteryx</code> to rebuild preparation and start labeling fresh. Previous workflow labels and the default feature CSV are archived.</p>
+  <h3>Start from scratch</h3>
+  <p>Rerun the script without <code>-f</code> to restore matching preparation and open the most recent saved labels or draft. To rebuild preparation and start labeling fresh, run this at the ArteryX prompt:</p>
+  <pre><code>run -f examples/full_TB001_bsl.arteryx</code></pre>
+  <p>Previous workflow labels and the default feature CSV are archived.</p>
   <p>After restoring a checkpoint, use <code>diameter</code> again if you need the full diameter, distance, and skeleton volumes.</p>
 </section>
 <section id="batch">
