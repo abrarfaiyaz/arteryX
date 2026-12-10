@@ -339,6 +339,7 @@
             <p className="text-sm font-semibold text-gray-300 mb-2">ArteryX v{cliVersion}</p>
             <h2 className="text-2xl sm:text-4xl font-bold text-yellow-400 mb-3">CLI Guide</h2>
             <p className="text-gray-300">Install the CLI, process the included TB001 scan, or measure vessel diameters from a binary mask.</p>
+            <a href="USER_GUIDE.html" className="mt-4 inline-flex min-h-11 items-center rounded-md bg-yellow-400 px-3.5 py-2 text-sm font-semibold text-neutral-950 hover:bg-yellow-300">Open the full CLI User Guide</a>
           </header>
 
           <section className="space-y-3">
@@ -399,7 +400,7 @@
           <section className="space-y-3">
             <h3 className="text-xl font-semibold text-red-400">Batch Processing and Reference</h3>
             <p>Copy <code>examples/subjects.tsv</code> for your acquisitions. Set your BET2, segmentation, and ROI options before running <code>batch prepare examples/subjects.tsv</code>. Review and apply each subject's labels with <code>prepare</code> and <code>label graph</code>, then run <code>batch features examples/subjects.tsv</code> with the same manifest. Each batch writes a summary and per-case logs.</p>
-            <p>Open <code>USER_GUIDE.html</code> in the extracted package for the full command reference, screenshots, manifest columns, resume instructions, and troubleshooting. See the <a className={inlineLink} href={releaseRepo + '#readme'}>release README</a> for installation details and <a className={inlineLink} href={releaseRepo + '/releases'}>GitHub Releases</a> for future CLI versions.</p>
+            <p>See the <a className={inlineLink} href="USER_GUIDE.html">full CLI User Guide</a> for the command reference, screenshots, manifest columns, resume instructions, and troubleshooting. The same guide is available offline as <code>USER_GUIDE.html</code> in the extracted package. See the <a className={inlineLink} href={releaseRepo + '#readme'}>release README</a> for installation details and <a className={inlineLink} href={releaseRepo + '/releases'}>GitHub Releases</a> for future CLI versions.</p>
             <p className="text-sm text-gray-300">The included TB001 scan is from the <a className={inlineLink} href="https://doi.org/10.5281/zenodo.16623496">TopBrain Challenge data release</a>. See <code>examples/TOPBRAIN_DATA.md</code> for use and attribution terms.</p>
           </section>
         </div>
@@ -421,6 +422,7 @@
           <CliDownloads />
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <button onClick={() => setActiveTab('CLI Guide')} className={inlineLink}>CLI Guide</button>
+            <a href="USER_GUIDE.html" className={inlineLink}>Full CLI User Guide</a>
             <a href={cliAsset('SHA256SUMS')} className={inlineLink}>SHA256 checksums</a>
             <a href={releasePage} className={inlineLink}>v{cliVersion} release notes</a>
             <a href={releaseRepo + '/releases'} className={inlineLink}>All CLI releases on GitHub</a>
@@ -511,7 +513,7 @@
 
     // Main App Component
     const App = () => {
-      const [activeTab, setActiveTab] = useState('Home');
+      const [activeTab, setActiveTab] = useState(() => window.location.hash === '#cli-guide' ? 'CLI Guide' : 'Home');
 
       return (
         <div className="font-sans">
