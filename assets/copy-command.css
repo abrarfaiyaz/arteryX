@@ -1,0 +1,40 @@
+.copy-command {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .25rem;
+  margin: .875rem 0;
+  padding: .25rem;
+  border: 1px solid #404040;
+  border-radius: .5rem;
+  background: #111;
+}
+
+.copy-command > pre {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.copy-command__button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #525252;
+  border-radius: .375rem;
+  background: #262626;
+  color: #f5f5f5;
+  cursor: pointer;
+}
+
+.copy-command__button:hover { background: #404040; }
+.copy-command__button:focus-visible { outline: 2px solid #facc15; outline-offset: 2px; }
+.copy-command__button[data-copied] { color: #86efac; }
+.copy-command__status { grid-column: 1 / -1; padding: 0 .5rem .25rem; color: #f5f5f5; font-size: .8rem; }
+.copy-command__status:empty { position: absolute; }
+
+@media print {
+  .copy-command { display: block; background: white; }
+  .copy-command__button, .copy-command__status { display: none; }
+}

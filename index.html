@@ -8,6 +8,8 @@
   <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.22.5/babel.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/copy-command.css">
+  <script src="assets/copy-command.js" defer></script>
 </head>
 <body>
   <div id="root"></div>
@@ -38,9 +40,19 @@
       </ul>
     );
 
-    const CodeBlock = ({ children }) => (
-      <pre className="max-w-full overflow-x-auto rounded-md bg-gray-950 p-3 text-sm text-gray-100"><code>{children}</code></pre>
-    );
+    const CodeBlock = ({ children, copyLabel }) => {
+      const code = <pre className="max-w-full overflow-x-auto rounded-md bg-gray-950 p-3 text-sm text-gray-100"><code>{children}</code></pre>;
+      if (!copyLabel) return code;
+      return (
+        <div className="copy-command">
+          {code}
+          <button type="button" className="copy-command__button" data-copy-command="" aria-label={copyLabel} title={copyLabel}>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          </button>
+          <span className="copy-command__status" role="status"></span>
+        </div>
+      );
+    };
 
     // Navigation Component (Enhanced Mobile Responsiveness)
     const NavBar = ({ activeTab, setActiveTab }) => {
@@ -367,7 +379,7 @@
             <p>Install <a className={inlineLink} href="https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html">FSL</a> for BET2. From the extracted package folder, point <code>FSLDIR</code> to your FSL directory containing <code>bin/bet2</code>, then start ArteryX from your system shell:</p>
             <CodeBlock>{'export FSLDIR="/path/to/fsl"\n./bin/arteryx'}</CodeBlock>
             <p>At the ArteryX prompt, run the included script:</p>
-            <CodeBlock>run examples/full_TB001_bsl.arteryx</CodeBlock>
+            <CodeBlock copyLabel="Copy TB001 command">run examples/full_TB001_bsl.arteryx</CodeBlock>
             <figure className="space-y-2">
               <a href="arteryx-cli-v1.6.png" className="block">
                 <img
@@ -391,7 +403,7 @@
             <p>Find <code>TB001_bsl_ArteryX.csv</code>, the graph and guide mesh, applied labels, and vessel segmentation in <code>output/TB001/bsl/</code>.</p>
             <h4 className="font-semibold">Start from scratch</h4>
             <p>To rebuild preparation and start labeling fresh instead of resuming a matching run, enter this at the ArteryX prompt:</p>
-            <CodeBlock>run -f examples/full_TB001_bsl.arteryx</CodeBlock>
+            <CodeBlock copyLabel="Copy TB001 force-rerun command">run -f examples/full_TB001_bsl.arteryx</CodeBlock>
             <p>Previous workflow labels and the default feature CSV are archived.</p>
           </section>
 

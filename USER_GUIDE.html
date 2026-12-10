@@ -82,6 +82,8 @@
     tr, figure { break-inside: avoid; }
   }
 </style>
+<link rel="stylesheet" href="assets/copy-command.css">
+<script src="assets/copy-command.js" defer></script>
 </head>
 <body>
 <nav class="site-nav" aria-label="ArteryX website">
@@ -146,7 +148,13 @@
   <pre><code>export FSLDIR="/path/to/fsl"
 ./bin/arteryx</code></pre>
   <p>At the ArteryX prompt, run the full TB001 script bundled in the release archive.</p>
-  <pre><code>run examples/full_TB001_bsl.arteryx</code></pre>
+  <div class="copy-command">
+    <pre><code>run examples/full_TB001_bsl.arteryx</code></pre>
+    <button type="button" class="copy-command__button" data-copy-command aria-label="Copy TB001 command" title="Copy TB001 command">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+    </button>
+    <span class="copy-command__status" role="status"></span>
+  </div>
   <p>The TB001 script uses a BET2 fractional intensity threshold of <code>0.02</code> and a vertical gradient of <code>0</code>.</p>
   <ol class="stage-list" aria-label="Stages in the example">
     <li>BET2 brain extraction</li>
@@ -169,7 +177,13 @@
   <p>To keep a second copy in the dataset, change the example’s <code>set save_to_bids false</code> to <code>set save_to_bids true</code>. ArteryX also writes saved subject outputs to <code>examples/NIFTIBIDS/sub-TB001/ses-bsl/arteryx/</code>. The original files in <code>bpm/</code> stay in place, and resume still uses the checkpoint and input paths in the original output directory.</p>
   <h3>Start from scratch</h3>
   <p>Rerun the script without <code>-f</code> to restore matching preparation and open the most recent saved labels or draft. To rebuild preparation and start labeling fresh, run this at the ArteryX prompt:</p>
-  <pre><code>run -f examples/full_TB001_bsl.arteryx</code></pre>
+  <div class="copy-command">
+    <pre><code>run -f examples/full_TB001_bsl.arteryx</code></pre>
+    <button type="button" class="copy-command__button" data-copy-command aria-label="Copy TB001 force-rerun command" title="Copy TB001 force-rerun command">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+    </button>
+    <span class="copy-command__status" role="status"></span>
+  </div>
   <p>Previous workflow labels and the default feature CSV are archived.</p>
   <p>After restoring a checkpoint, use <code>diameter</code> again if you need the full diameter, distance, and skeleton volumes.</p>
 </section>
